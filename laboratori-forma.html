@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="ca"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>El potencial expressiu de la forma</title><style>
+:root{--ink:#2f3a4a;--muted:#586674;--orange:#ff4f04;--line:#dce1e4;--panel:#f4f6f3;--accent:#b4c5b0}
+*{box-sizing:border-box}
+body{margin:0;padding:14px;background:#fff;color:var(--ink);font:15px/1.45 Arial,Helvetica,sans-serif}
+main{max-width:920px;margin:auto;border:1px solid var(--line);border-radius:12px;padding:20px}
+h1{font-size:23px;margin:0 0 5px;font-weight:700;letter-spacing:-.3px}
+.intro{margin:0 0 16px;color:var(--muted);font-size:14px}
+.layout{display:grid;grid-template-columns: minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:start}
+.visual{min-width:0;background:var(--panel);border-radius:9px;overflow:hidden;padding:7px 12px 10px}
+.creature{width:100%;height:auto;max-height:210px;display:block;margin:auto}
+.readout{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--muted);margin:0 3px 4px}
+.readout strong{font-size:14px;color:var(--ink);font-variant-numeric:tabular-nums}
+.chart{width:100%;display:block;height:auto;max-height:104px}
+.controls{min-width:0;display:grid;gap:13px}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+legend,.field-label{font-size:13px;font-weight:700;margin-bottom:6px;display:block}
+.options{display:flex;gap:6px;flex-wrap:wrap}
+button,.option{font:inherit;font-size:13px;color:var(--ink);background:#fff;border:1px solid #cdd4d8;border-radius:6px;padding:8px 11px;cursor:pointer;min-height:36px}
+.options label{position:relative;cursor:pointer}
+.options input{position:absolute;opacity:0;width:1px;height:1px}
+.option{display:block;white-space:nowrap;line-height:18px}
+.options input:checked+.option{background:#fff1e9;border-color:#da4c15;color:#a63706;font-weight:700}
+.options input:focus-visible+.option,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #2f3a4a;outline-offset:3px}
+.slider-row{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;font-weight:700}
+output{font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;color:#a63706}
+input[type=range]{width:100%;margin:7px 0 0;accent-color:var(--orange);cursor:pointer}
+.ends{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-top:1px}
+select{font:inherit;font-size:13px;padding:6px 9px;border:1px solid #ccd3d8;border-radius:6px;background:#fff;color:var(--ink);min-height:34px}
+.color-row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:1px}
+.primary{background:var(--ink);color:#fff;border-color:var(--ink);min-width:105px;font-weight:700}
+.note{font-size:13px;margin:15px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+.note b{color:#a63706}
+/* Format panoràmic: els controls es mantenen al costat del visualitzador
+   també en els requadres d’amplada mitjana de Google Sites. */
+body{padding:6px}
+main{max-width:980px;padding:12px}
+h1{font-size:21px;margin-bottom:3px}
+.intro{font-size:13px;margin:0 0 10px}
+.layout{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:14px;align-items:stretch}
+.visual{padding:5px 8px 7px;display:flex;flex-direction:column;justify-content:center}
+.creature{max-height:160px}
+.chart{max-height:86px}
+.readout{margin:0 3px 2px;font-size:12px}
+.controls{gap:8px;align-content:center}
+legend,.field-label{margin-bottom:4px}
+.options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.option{text-align:center;padding:5px 3px;min-height:30px;font-size:12px;line-height:18px}
+.slider-row{font-size:12px;gap:6px}
+output{font-size:13px}
+input[type=range]{margin:4px 0 0;display:block}
+.ends{font-size:10px;margin-top:1px}
+.actions{gap:6px;margin-top:1px}
+button{min-height:30px;padding:5px 9px;font-size:12px}
+.primary{min-width:84px}
+.note{font-size:12px;line-height:1.35;margin:10px 0 0;padding-top:8px}
+@media(min-width:380px) and (max-width:570px){
+  body{padding:3px}
+  main{padding:8px}
+  h1{font-size:18px}
+  .intro{font-size:12px;margin-bottom:8px}
+  .layout{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:8px}
+  .visual{padding:4px 3px}
+  .creature{max-height:143px}
+  .readout{font-size:10px;gap:3px}
+  .readout strong{font-size:12px}
+  .chart{max-height:75px}
+  .controls{gap:7px}
+  .slider-row{font-size:11px;gap:3px}
+  .option{font-size:11px;padding:4px 1px}
+  .actions{gap:4px}
+  button{font-size:11px;padding:5px 7px}
+  .primary{min-width:67px}
+}
+@media(max-width:379px){
+  body{padding:3px}
+  main{padding:8px}
+  h1{font-size:18px}
+  .layout{grid-template-columns:1fr;gap:10px}
+  .creature{max-height:139px}
+  .controls{gap:9px}
+}
+
+.form-view .creature{max-height:210px}
+.form-view .readout{justify-content:center;text-align:center;min-height:20px;margin-top:3px}
+.form-view #compare[aria-pressed=true]{background:#fff1e9;border-color:#da4c15;color:#a63706;font-weight:700}
+.form-view .controls{gap:9px}
+.form-view .sides-row{min-height:28px}
+.form-view .sides-row select{min-height:28px;padding:3px 8px}
+.form-view .sides-row.inactive{color:var(--muted);opacity:.65}
+.form-view .sides-row select:disabled{cursor:default}
+.form-view .options .option{white-space:normal;line-height:15px;min-height:31px;display:grid;place-items:center}
+.form-view .compare-status{font-size:11px;color:var(--muted);margin:0;min-height:15px}
+@media(min-width:380px) and (max-width:570px){.form-view .creature{max-height:180px}.form-view .controls{gap:8px}.form-view .options .option{font-size:10px;padding:4px 1px}}
+
+/* Plantilla comuna · alçada i distribució del Laboratori d'expressivitat robòtica.
+   La mida és mínima, no una alçada rígida: el contingut pot créixer si cal. */
+main{
+  display:grid;
+  min-height:410px;
+  grid-template-rows:minmax(28px,auto) minmax(27px,auto) minmax(264px,1fr) minmax(47px,auto);
+}
+h1{line-height:1.2}
+.intro{line-height:1.3}
+.layout{min-width:0;min-height:0;align-items:stretch}
+.visual{min-height:0}
+.controls{gap:6px}
+legend,.field-label,.slider-row{line-height:1.25}
+.ends{line-height:1.2}
+.options .option{white-space:normal;line-height:15px;display:grid;place-items:center;min-height:30px}
+.note{line-height:1.35}
+@media(min-width:571px) and (max-width:699px){
+  main{min-height:430px;grid-template-rows:minmax(28px,auto) minmax(43px,auto) minmax(264px,1fr) minmax(51px,auto)}
+}
+@media(min-width:380px) and (max-width:570px){
+  main{min-height:460px;grid-template-rows:minmax(27px,auto) minmax(38px,auto) minmax(305px,1fr) minmax(60px,auto)}
+  .controls{gap:6px}
+  .options .option{min-height:32px;line-height:14px}
+}
+@media(max-width:379px){
+  main{min-height:0;grid-template-rows:auto auto auto auto}
+  .layout{min-height:0}
+  .controls{gap:9px}
+}
+</style></head><body>
+<main class="form-view">
+<h1>El potencial expressiu de la forma</h1>
+<p class="intro">Modifica el contorn, les proporcions i la simetria d’una mateixa criatura.</p>
+<div class="layout">
+  <div class="visual">
+    <svg class="creature" viewBox="0 0 340 210" role="img" aria-label="Forma de la criatura" id="creature">
+      <defs><clipPath id="bodyClip"><path id="clipShape" d=""/></clipPath></defs>
+      <ellipse cx="170" cy="204" rx="76" ry="5" fill="#d9e0d7"/>
+      <path id="bodyShape" fill="#b4c5b0" stroke="none"/>
+      <g clip-path="url(#bodyClip)">
+        <rect id="base" x="0" y="146" width="340" height="65" fill="#c6a987"/>
+        <path id="baseLine" d="" fill="none" stroke="#987d60" stroke-width="1.25" opacity=".8"/>
+      </g>
+      <path id="outline" fill="none" stroke="#74866e" stroke-width="1.5" stroke-linejoin="round"/>
+    </svg>
+    <div class="readout"><strong id="viewLabel">Forma seleccionada</strong></div>
+  </div>
+  <form class="controls">
+    <fieldset><legend>Contorn</legend><div class="options">
+      <label><input type="radio" name="pattern" value="round" checked><span class="option">Arrodonit</span></label>
+      <label><input type="radio" name="pattern" value="angular"><span class="option">Angulós</span></label>
+      <label><input type="radio" name="pattern" value="mixed"><span class="option">Mixt</span></label>
+    </div></fieldset>
+    <div class="slider-row sides-row inactive" id="sidesRow">
+      <label for="sides">Nombre de costats</label>
+      <select id="sides" disabled>
+        <option value="3">3</option>
+        <option value="4">4</option>
+        <option value="5">5</option>
+        <option value="6" selected>6</option>
+      </select>
+    </div>
+    <div>
+      <div class="slider-row"><label for="ratio">Proporció (amplada/alçada)</label><output id="ratioVal" for="ratio"></output></div>
+      <input id="ratio" type="range" min="0.6" max="1.8" step="0.1" value="1.2">
+      <div class="ends"><span>Estreta i alta</span><span>Ampla i baixa</span></div>
+    </div>
+    <div>
+      <div class="slider-row"><label for="asymmetry">Asimetria lateral</label><output id="asymmetryVal" for="asymmetry"></output></div>
+      <input id="asymmetry" type="range" min="0" max="40" step="5" value="0">
+      <div class="ends"><span>Simètrica</span><span>Asimètrica</span></div>
+    </div>
+    <div class="actions">
+      <button type="button" class="primary" id="compare" aria-pressed="false">Veure referència</button>
+      <button type="button" id="resetButton">Restableix</button>
+    </div>
+    <p class="compare-status" id="compareStatus" aria-live="polite">La forma s’actualitza automàticament.</p>
+  </form>
+</div>
+<p class="note"><b>Investiguem.</b> Mantén el color i l’àrea de la silueta constants. Modifica una sola característica i compara la variant amb la forma de referència. Quina sensació et transmet cadascuna?</p>
+</main>
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const fmt=n=>n.toLocaleString('ca-ES',{minimumFractionDigits:1,maximumFractionDigits:1});
+let reference=false;
+const initial={contour:'round',sides:6,ratio:1.2,asymmetry:0};
+function selected(){return {contour:document.querySelector('input[name=pattern]:checked').value,sides:Number($('sides').value),ratio:Number($('ratio').value),asymmetry:Number($('asymmetry').value)}}
+function polygonArea(pts){let s=0;for(let i=0;i<pts.length;i++){const a=pts[i],b=pts[(i+1)%pts.length];s+=a.x*b.y-b.x*a.y}return Math.abs(s)/2}
+function shape(p){
+  const n=p.sides,pts=[],corners=[];
+  const rotation=n===4?Math.PI/4:n%2===1?-Math.PI/2:0;
+  if(p.contour==='round'){
+    for(let i=0;i<180;i++){
+      const a=2*Math.PI*i/180;
+      pts.push({x:Math.cos(a),y:Math.sin(a)});
+    }
+  }else{
+    const vertices=Array.from({length:n},(_,i)=>{
+      const a=2*Math.PI*i/n+rotation;
+      return {x:Math.cos(a),y:Math.sin(a)};
+    });
+    if(p.contour==='angular'){
+      pts.push(...vertices);
+    }else{
+      // Mixt: trams rectes i vèrtexs arrodonits amb corbes quadràtiques
+      // tangents als costats. El contorn sencer és convex.
+      const cut=.27,steps=60;
+      const towards=(a,b,t)=>({x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t});
+      for(let i=0;i<n;i++){
+        const v=vertices[i],prev=vertices[(i+n-1)%n],next=vertices[(i+1)%n];
+        const from=towards(v,prev,cut),to=towards(v,next,cut);
+        corners.push({from,control:{...v},to});
+        for(let j=0;j<=steps;j++){
+          const t=j/steps,u=1-t;
+          pts.push({x:u*u*from.x+2*u*t*v.x+t*t*to.x,y:u*u*from.y+2*u*t*v.y+t*t*to.y});
+        }
+      }
+    }
+  }
+  // Transformem també els punts de control de les corbes exactes.
+  const all=pts.concat(corners.flatMap(c=>[c.from,c.control,c.to]));
+  // El cisallament lineal preserva els costats rectes i la convexitat
+  // dels contorns angulosos i mixtos.
+  for(const pt of all){
+    const t=(1-pt.y)/2;
+    pt.x+=(p.asymmetry/100)*(p.contour==='round'?t*t:t)*2.1;
+  }
+  // Normalize actual width/height to requested ratio, then preserve silhouette area.
+  let w=Math.max(...pts.map(q=>q.x))-Math.min(...pts.map(q=>q.x));
+  let h=Math.max(...pts.map(q=>q.y))-Math.min(...pts.map(q=>q.y));
+  const adjust=Math.sqrt(p.ratio/(w/h));
+  for(const pt of all){pt.x*=adjust;pt.y/=adjust;}
+  const scale=Math.sqrt(11300/polygonArea(pts));
+  for(const pt of all){pt.x*=scale;pt.y*=scale;}
+  const minX=Math.min(...pts.map(q=>q.x)),maxX=Math.max(...pts.map(q=>q.x)),maxY=Math.max(...pts.map(q=>q.y)),minY=Math.min(...pts.map(q=>q.y));
+  const tx=170-(minX+maxX)/2,ty=199-maxY;
+  const pos=q=>(q.x+tx).toFixed(2)+' '+(q.y+ty).toFixed(2);
+  const d=(corners.length
+    ?corners.map((c,i)=>(i?'L':'M')+pos(c.from)+' Q'+pos(c.control)+' '+pos(c.to)).join(' ')
+    :pts.map((q,i)=>(i?'L':'M')+pos(q)).join(' '))+'Z';
+  return {d,baseY:199-(maxY-minY)*.24};
+}
+function draw(){
+  const p=selected(),view=reference?initial:p,result=shape(view);
+  $('sides').disabled=p.contour==='round';
+  $('sidesRow').classList.toggle('inactive',$('sides').disabled);
+  for(const id of ['clipShape','bodyShape','outline'])$(id).setAttribute('d',result.d);
+  $('base').setAttribute('y',result.baseY);
+  $('baseLine').setAttribute('d','M0 '+result.baseY+' H340');
+  $('ratioVal').textContent=fmt(p.ratio)+' : 1';
+  $('asymmetryVal').textContent=p.asymmetry+' %';
+  $('viewLabel').textContent=reference?'Forma de referència':'Forma seleccionada';
+  $('creature').setAttribute('aria-label',(reference?'Forma de referència: ':'Forma seleccionada: ')+({round:'arrodonida',angular:'angulosa',mixed:'mixta'}[view.contour])+(view.contour!=='round'?', '+view.sides+' costats':'')+', proporció '+fmt(view.ratio)+' a 1, asimetria '+view.asymmetry+' per cent');
+  $('compare').textContent=reference?'Mostra la variant':'Veure referència';
+  $('compare').setAttribute('aria-pressed',String(reference));
+  $('compareStatus').textContent=reference?'Estàs veient la forma amb els valors inicials.':'La forma s’actualitza automàticament.';
+}
+$('compare').addEventListener('click',()=>{reference=!reference;draw()});
+$('resetButton').addEventListener('click',()=>{
+  document.querySelector('input[name=pattern][value="'+initial.contour+'"]').checked=true;
+  $('sides').value=String(initial.sides);
+  $('ratio').value=String(initial.ratio);
+  $('asymmetry').value=String(initial.asymmetry);
+  reference=false;
+  draw();
+});
+document.querySelector('form').addEventListener('input',()=>{reference=false;draw()});
+document.querySelector('form').addEventListener('submit',e=>e.preventDefault());
+draw();
+})();
+</script>
+</body></html>
