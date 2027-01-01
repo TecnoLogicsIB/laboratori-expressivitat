@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="ca">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>L’expressivitat del moviment</title><style>
+:root{--ink:#2f3a4a;--muted:#586674;--orange:#ff4f04;--line:#dce1e4;--panel:#f4f6f3;--accent:#b4c5b0}
+*{box-sizing:border-box}
+body{margin:0;padding:14px;background:#fff;color:var(--ink);font:15px/1.45 Arial,Helvetica,sans-serif}
+main{max-width:920px;margin:auto;border:1px solid var(--line);border-radius:12px;padding:20px}
+h1{font-size:23px;margin:0 0 5px;font-weight:700;letter-spacing:-.3px}
+.intro{margin:0 0 16px;color:var(--muted);font-size:14px}
+.layout{display:grid;grid-template-columns: minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:start}
+.visual{min-width:0;background:var(--panel);border-radius:9px;overflow:hidden;padding:7px 12px 10px}
+.creature{width:100%;height:auto;max-height:210px;display:block;margin:auto}
+.readout{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--muted);margin:0 3px 4px}
+.readout strong{font-size:14px;color:var(--ink);font-variant-numeric:tabular-nums}
+.chart{width:100%;display:block;height:auto;max-height:104px}
+.controls{min-width:0;display:grid;gap:13px}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+legend,.field-label{font-size:13px;font-weight:700;margin-bottom:6px;display:block}
+.options{display:flex;gap:6px;flex-wrap:wrap}
+button,.option{font:inherit;font-size:13px;color:var(--ink);background:#fff;border:1px solid #cdd4d8;border-radius:6px;padding:8px 11px;cursor:pointer;min-height:36px}
+.options label{position:relative;cursor:pointer}
+.options input{position:absolute;opacity:0;width:1px;height:1px}
+.option{display:block;white-space:nowrap;line-height:18px}
+.options input:checked+.option{background:#fff1e9;border-color:#da4c15;color:#a63706;font-weight:700}
+.options input:focus-visible+.option,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #2f3a4a;outline-offset:3px}
+.slider-row{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;font-weight:700}
+output{font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;color:#a63706}
+input[type=range]{width:100%;margin:7px 0 0;accent-color:var(--orange);cursor:pointer}
+.ends{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-top:1px}
+select{font:inherit;font-size:13px;padding:6px 9px;border:1px solid #ccd3d8;border-radius:6px;background:#fff;color:var(--ink);min-height:34px}
+.color-row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:1px}
+.primary{background:var(--ink);color:#fff;border-color:var(--ink);min-width:105px;font-weight:700}
+.note{font-size:13px;margin:15px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+.note b{color:#a63706}
+/* Format panoràmic: els controls es mantenen al costat del visualitzador
+   també en els requadres d’amplada mitjana de Google Sites. */
+body{padding:6px}
+main{max-width:980px;padding:12px}
+h1{font-size:21px;margin-bottom:3px}
+.intro{font-size:13px;margin:0 0 10px}
+.layout{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:14px;align-items:stretch}
+.visual{padding:5px 8px 7px;display:flex;flex-direction:column;justify-content:center}
+.creature{max-height:160px}
+.chart{max-height:86px}
+.readout{margin:0 3px 2px;font-size:12px}
+.controls{gap:8px;align-content:center}
+legend,.field-label{margin-bottom:4px}
+.options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.option{text-align:center;padding:5px 3px;min-height:30px;font-size:12px;line-height:18px}
+.slider-row{font-size:12px;gap:6px}
+output{font-size:13px}
+input[type=range]{margin:4px 0 0;display:block}
+.ends{font-size:10px;margin-top:1px}
+.actions{gap:6px;margin-top:1px}
+button{min-height:30px;padding:5px 9px;font-size:12px}
+.primary{min-width:84px}
+.note{font-size:12px;line-height:1.35;margin:10px 0 0;padding-top:8px}
+@media(min-width:380px) and (max-width:570px){
+  body{padding:3px}
+  main{padding:8px}
+  h1{font-size:18px}
+  .intro{font-size:12px;margin-bottom:8px}
+  .layout{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:8px}
+  .visual{padding:4px 3px}
+  .creature{max-height:143px}
+  .readout{font-size:10px;gap:3px}
+  .readout strong{font-size:12px}
+  .chart{max-height:75px}
+  .controls{gap:7px}
+  .slider-row{font-size:11px;gap:3px}
+  .option{font-size:11px;padding:4px 1px}
+  .actions{gap:4px}
+  button{font-size:11px;padding:5px 7px}
+  .primary{min-width:67px}
+}
+@media(max-width:379px){
+  body{padding:3px}
+  main{padding:8px}
+  h1{font-size:18px}
+  .layout{grid-template-columns:1fr;gap:10px}
+  .creature{max-height:139px}
+  .controls{gap:9px}
+}
+
+/* Plantilla comuna · alçada i distribució del Laboratori d'expressivitat robòtica.
+   La mida és mínima, no una alçada rígida: el contingut pot créixer si cal. */
+main{
+  display:grid;
+  min-height:410px;
+  grid-template-rows:minmax(28px,auto) minmax(27px,auto) minmax(264px,1fr) minmax(47px,auto);
+}
+h1{line-height:1.2}
+.intro{line-height:1.3}
+.layout{min-width:0;min-height:0;align-items:stretch}
+.visual{min-height:0}
+.controls{gap:6px}
+legend,.field-label,.slider-row{line-height:1.25}
+.ends{line-height:1.2}
+.options .option{white-space:normal;line-height:15px;display:grid;place-items:center;min-height:30px}
+.note{line-height:1.35}
+@media(min-width:571px) and (max-width:699px){
+  main{min-height:430px;grid-template-rows:minmax(28px,auto) minmax(43px,auto) minmax(264px,1fr) minmax(51px,auto)}
+}
+@media(min-width:380px) and (max-width:570px){
+  main{min-height:460px;grid-template-rows:minmax(27px,auto) minmax(38px,auto) minmax(305px,1fr) minmax(60px,auto)}
+  .controls{gap:6px}
+  .options .option{min-height:32px;line-height:14px}
+}
+@media(max-width:379px){
+  main{min-height:0;grid-template-rows:auto auto auto auto}
+  .layout{min-height:0}
+  .controls{gap:9px}
+}
+</style></head>
+<body><main><h1>L’expressivitat del moviment</h1><p class="intro">Modifica el moviment d’una mateixa criatura i observa com canvia la seva expressivitat.</p>
+<div class="layout"><div class="visual">
+<svg class="creature" viewBox="0 0 340 194" role="img" aria-label="Criatura amb una antena articulada accionada per un servomotor">
+  <ellipse cx="170" cy="177" rx="59" ry="5" fill="#d9e0d7"/>
+  <path d="M119 150 Q119 128 137 123 L203 123 Q221 128 221 150 Q221 170 204 173 L136 173 Q119 170 119 150Z" fill="#c6a987" stroke="#987d60" stroke-width="1.5"/>
+  <path d="M119 145 Q119 119 170 119 Q221 119 221 145 Q207 155 170 155 Q133 155 119 145Z" fill="#b4c5b0" stroke="#74866e" stroke-width="1.7"/>
+  <rect x="150" y="146" width="40" height="19" rx="4" fill="#386e96" stroke="#2b5676"/>
+  <g id="arm" transform="rotate(0 170 145)">
+    <path d="M170 145 Q155 101 170 65" fill="none" stroke="#718269" stroke-width="8" stroke-linecap="round"/>
+    <ellipse cx="170" cy="61" rx="13" ry="12" fill="#d68c63" stroke="#ad714f" stroke-width="1.5"/>
+    <path d="M170 145 L170 122" stroke="#f0eadc" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <circle cx="170" cy="145" r="6.5" fill="#e9e3d6" stroke="#786e5e" stroke-width="1.5"/>
+</svg>
+<div class="readout"><span>Posició del servomotor</span><strong id="reading"></strong></div><svg class="chart" viewBox="0 0 340 95" role="img" aria-label="Gràfic del patró seleccionat durant un cicle">
+<g stroke="#d4dcd2" stroke-width=".8"><path d="M35 9H331 M35 43H331 M35 77H331"/><path d="M35 9V77 M109 9V77 M183 9V77 M257 9V77 M331 9V77"/></g>
+<g fill="#586674" font-size="9" font-family="Arial"><text x="30" y="12" text-anchor="end" id="yTop"></text><text x="30" y="46" text-anchor="end" id="yMid"></text><text x="30" y="80" text-anchor="end" id="yBottom"></text><text x="35" y="91">0 s</text><text x="331" y="91" text-anchor="end" id="xEnd"></text></g>
+<path id="curve" fill="none" stroke="#c74a19" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="cursor" d="M35 9V77" stroke="#2f3a4a" stroke-width="1.1" stroke-dasharray="3 3"/>
+<circle id="point" r="3.1" fill="#2f3a4a" stroke="#fff" stroke-width=".9"/>
+</svg></div>
+<form class="controls"><fieldset><legend>Patró</legend><div class="options"><label><input type="radio" name="pattern" value="smooth" checked><span class="option">Suau</span></label><label><input type="radio" name="pattern" value="abrupt" ><span class="option">Brusc</span></label><label><input type="radio" name="pattern" value="irregular" ><span class="option">Irregular</span></label></div></fieldset><div><div class="slider-row"><label for="amplitude">Amplitud (respecte a 90°)</label><output id="amplitudeVal" for="amplitude"></output></div><input id="amplitude" type="range" min="10" max="60" step="5" value="30"><div class="ends"><span>10°</span><span>60°</span></div></div><div><div class="slider-row"><label for="period">Durada del moviment</label><output id="periodVal" for="period"></output></div><input id="period" type="range" min="1" max="8" step="0.5" value="4"><div class="ends"><span>1 s</span><span>8 s</span></div></div><div><div class="slider-row"><label for="pause">Pausa entre moviments</label><output id="pauseVal" for="pause"></output></div><input id="pause" type="range" min="0" max="3" step="0.5" value="0"><div class="ends"><span>0 s</span><span>3 s</span></div></div><div class="actions"><button type="button" class="primary" id="play">Reprodueix</button><button type="button" id="resetButton">Restableix</button></div></form></div>
+<p class="note"><b>Investiguem.</b> Canvia una sola variable cada vegada. Com descriuries el comportament de la criatura? Compareu les interpretacions sense anticipar cap emoció.</p></main>
+<script>(()=>{'use strict';
+const yMin=0,yMax=180,unit='°';
+function cycle(){return num('period')+num('pause')}
+function normalized(u){
+ if(pat()==='smooth')return Math.sin(2*Math.PI*u);
+ if(pat()==='abrupt')return piece(u,[[0,0],[.1,1],[.35,1],[.45,0],[.55,-1],[.80,-1],[.9,0],[1,0]]);
+ return piece(u,[[0,0],[.12,.65],[.24,.15],[.31,1],[.45,-.4],[.64,-.4],[.74,-1],[.91,.35],[1,0]]);
+}
+function value(t){let p=num('period');return t>=p?90:90+num('amplitude')*normalized(t/p)}
+function show(v){$('arm').setAttribute('transform','rotate('+(v-90)+' 170 145)');$('reading').textContent=Math.round(v)+'°';}
+function labels(){$('amplitudeVal').textContent=num('amplitude')+'°';$('periodVal').textContent=fmt(num('period'))+' s';$('pauseVal').textContent=fmt(num('pause'))+' s';}
+
+const $=id=>document.getElementById(id);
+const fmt=n=>n.toLocaleString('ca-ES',{maximumFractionDigits:1});
+let phase=0,previous=null,playing=false,started=false;
+const pat=()=>document.querySelector('input[name=pattern]:checked').value;
+const num=id=>Number($(id).value);
+function piece(x,p){for(let i=1;i<p.length;i++){if(x<=p[i][0]){let [a,b]=p[i-1],[c,d]=p[i];return b+(d-b)*(x-a)/(c-a)}}return p[p.length-1][1]}
+function xPos(t){return 35+296*t/cycle()}
+function yPos(v){return 77-68*(v-yMin)/(yMax-yMin)}
+function updateGraph(){
+  let path='';const duration=cycle();
+  for(let i=0;i<=400;i++){const t=duration*i/400;path+=(i?'L':'M')+xPos(t).toFixed(2)+' '+yPos(value(t)).toFixed(2)+' ';}
+  $('curve').setAttribute('d',path);
+  $('xEnd').textContent=fmt(duration)+' s';
+}
+function render(){
+  const v=started?value(phase):90;
+  show(v);let x=xPos(phase),y=yPos(v);
+  $('cursor').setAttribute('opacity',started?'1':'0');$('point').setAttribute('opacity',started?'1':'0');
+  $('cursor').setAttribute('d','M'+x+' 9V77');$('point').setAttribute('cx',x);$('point').setAttribute('cy',y);
+}
+function refresh(){phase=0;previous=null;started=playing;labels();updateGraph();render();}
+function frame(now){if(previous!==null&&playing)phase=(phase+Math.min((now-previous)/1000,.1))%cycle();previous=now;render();requestAnimationFrame(frame)}
+function showPlay(){$('play').textContent=playing?'Pausa':'Reprodueix';$('play').setAttribute('aria-label',playing?'Posa el simulador en pausa':'Reprodueix el simulador')}
+$('play').addEventListener('click',()=>{playing=!playing;if(playing)started=true;previous=null;showPlay();render()});
+$('resetButton').addEventListener('click',()=>{
+  playing=false;started=false;
+  document.querySelector('form').reset();
+  refresh();showPlay();
+});
+document.querySelector('form').addEventListener('input',()=>{
+  // El primer canvi activa el moviment. Els següents l'ajusten sense reiniciar el cicle.
+  if(!playing)previous=null;
+  playing=true;started=true;
+  phase%=cycle();
+  labels();updateGraph();showPlay();render();
+});
+document.querySelector('form').addEventListener('submit',e=>e.preventDefault());
+$('yTop').textContent=yMax+unit;$('yMid').textContent=((yMax+yMin)/2)+unit;$('yBottom').textContent=yMin+unit;
+refresh();showPlay();requestAnimationFrame(frame);
+})();</script></body></html>
