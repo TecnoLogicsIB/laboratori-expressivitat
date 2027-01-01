@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="ca"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>L’expressivitat del so</title><style>
+:root{--ink:#2f3a4a;--muted:#586674;--orange:#ff4f04;--line:#dce1e4;--panel:#f4f6f3;--accent:#b4c5b0}
+*{box-sizing:border-box}
+body{margin:0;padding:14px;background:#fff;color:var(--ink);font:15px/1.45 Arial,Helvetica,sans-serif}
+main{max-width:920px;margin:auto;border:1px solid var(--line);border-radius:12px;padding:20px}
+h1{font-size:23px;margin:0 0 5px;font-weight:700;letter-spacing:-.3px}
+.intro{margin:0 0 16px;color:var(--muted);font-size:14px}
+.layout{display:grid;grid-template-columns: minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:start}
+.visual{min-width:0;background:var(--panel);border-radius:9px;overflow:hidden;padding:7px 12px 10px}
+.creature{width:100%;height:auto;max-height:210px;display:block;margin:auto}
+.readout{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--muted);margin:0 3px 4px}
+.readout strong{font-size:14px;color:var(--ink);font-variant-numeric:tabular-nums}
+.chart{width:100%;display:block;height:auto;max-height:104px}
+.controls{min-width:0;display:grid;gap:13px}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+legend,.field-label{font-size:13px;font-weight:700;margin-bottom:6px;display:block}
+.options{display:flex;gap:6px;flex-wrap:wrap}
+button,.option{font:inherit;font-size:13px;color:var(--ink);background:#fff;border:1px solid #cdd4d8;border-radius:6px;padding:8px 11px;cursor:pointer;min-height:36px}
+.options label{position:relative;cursor:pointer}
+.options input{position:absolute;opacity:0;width:1px;height:1px}
+.option{display:block;white-space:nowrap;line-height:18px}
+.options input:checked+.option{background:#fff1e9;border-color:#da4c15;color:#a63706;font-weight:700}
+.options input:focus-visible+.option,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #2f3a4a;outline-offset:3px}
+.slider-row{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;font-weight:700}
+output{font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;color:#a63706}
+input[type=range]{width:100%;margin:7px 0 0;accent-color:var(--orange);cursor:pointer}
+.ends{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-top:1px}
+select{font:inherit;font-size:13px;padding:6px 9px;border:1px solid #ccd3d8;border-radius:6px;background:#fff;color:var(--ink);min-height:34px}
+.color-row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:1px}
+.primary{background:var(--ink);color:#fff;border-color:var(--ink);min-width:105px;font-weight:700}
+.note{font-size:13px;margin:15px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+.note b{color:#a63706}
+/* Format panoràmic: els controls es mantenen al costat del visualitzador
+   també en els requadres d’amplada mitjana de Google Sites. */
+body{padding:6px}
+main{max-width:980px;padding:12px}
+h1{font-size:21px;margin-bottom:3px}
+.intro{font-size:13px;margin:0 0 10px}
+.layout{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:14px;align-items:stretch}
+.visual{padding:5px 8px 7px;display:flex;flex-direction:column;justify-content:center}
+.creature{max-height:160px}
+.chart{max-height:86px}
+.readout{margin:0 3px 2px;font-size:12px}
+.controls{gap:8px;align-content:center}
+legend,.field-label{margin-bottom:4px}
+.options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.option{text-align:center;padding:5px 3px;min-height:30px;font-size:12px;line-height:18px}
+.slider-row{font-size:12px;gap:6px}
+output{font-size:13px}
+input[type=range]{margin:4px 0 0;display:block}
+.ends{font-size:10px;margin-top:1px}
+.actions{gap:6px;margin-top:1px}
+button{min-height:30px;padding:5px 9px;font-size:12px}
+.primary{min-width:84px}
+.note{font-size:12px;line-height:1.35;margin:10px 0 0;padding-top:8px}
+@media(min-width:380px) and (max-width:570px){
+  body{padding:3px}
+  main{padding:8px}
+  h1{font-size:18px}
+  .intro{font-size:12px;margin-bottom:8px}
+  .layout{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:8px}
+  .visual{padding:4px 3px}
+  .creature{max-height:143px}
+  .readout{font-size:10px;gap:3px}
+  .readout strong{font-size:12px}
+  .chart{max-height:75px}
+  .controls{gap:7px}
+  .slider-row{font-size:11px;gap:3px}
+  .option{font-size:11px;padding:4px 1px}
+  .actions{gap:4px}
+  button{font-size:11px;padding:5px 7px}
+  .primary{min-width:67px}
+}
+@media(max-width:379px){
+  body{padding:3px}
+  main{padding:8px}
+  h1{font-size:18px}
+  .layout{grid-template-columns:1fr;gap:10px}
+  .creature{max-height:139px}
+  .controls{gap:9px}
+}
+
+.audio-status{font-size:11px;color:var(--muted);margin:0;line-height:1.3;min-height:14px}.audio-status.error{color:#a63706}
+@media (max-width:570px){.options .option{white-space:normal;line-height:14px;min-height:32px;display:grid;place-items:center}}
+
+/* Plantilla comuna · alçada i distribució del Laboratori d'expressivitat robòtica.
+   La mida és mínima, no una alçada rígida: el contingut pot créixer si cal. */
+main{
+  display:grid;
+  min-height:410px;
+  grid-template-rows:minmax(28px,auto) minmax(27px,auto) minmax(264px,1fr) minmax(47px,auto);
+}
+h1{line-height:1.2}
+.intro{line-height:1.3}
+.layout{min-width:0;min-height:0;align-items:stretch}
+.visual{min-height:0}
+.controls{gap:6px}
+legend,.field-label,.slider-row{line-height:1.25}
+.ends{line-height:1.2}
+.options .option{white-space:normal;line-height:15px;display:grid;place-items:center;min-height:30px}
+.note{line-height:1.35}
+@media(min-width:571px) and (max-width:699px){
+  main{min-height:430px;grid-template-rows:minmax(28px,auto) minmax(43px,auto) minmax(264px,1fr) minmax(51px,auto)}
+}
+@media(min-width:380px) and (max-width:570px){
+  main{min-height:460px;grid-template-rows:minmax(27px,auto) minmax(38px,auto) minmax(305px,1fr) minmax(60px,auto)}
+  .controls{gap:6px}
+  .options .option{min-height:32px;line-height:14px}
+}
+@media(max-width:379px){
+  main{min-height:0;grid-template-rows:auto auto auto auto}
+  .layout{min-height:0}
+  .controls{gap:9px}
+}
+</style></head><body>
+<main>
+<h1>L’expressivitat del so</h1>
+<p class="intro">Experimenta amb la freqüència, la durada i el ritme dels sons d’una mateixa criatura.</p>
+<div class="layout">
+  <div class="visual">
+    <svg class="creature" viewBox="0 0 340 194" role="img" aria-label="Criatura amb un petit altaveu i ones que apareixen quan emet un so">
+      <ellipse cx="145" cy="177" rx="62" ry="5" fill="#d9e0d7"/>
+      <path d="M92 137 Q87 167 119 173 Q145 180 171 173 Q203 167 198 137Z" fill="#c6a987" stroke="#987d60" stroke-width="1.5"/>
+      <path d="M92 137 Q90 97 111 75 Q125 59 145 59 Q165 59 179 75 Q200 97 198 137 Q172 151 145 151 Q118 151 92 137Z" fill="#b4c5b0" stroke="#74866e" stroke-width="1.7"/>
+      <circle cx="145" cy="111" r="31" fill="#dedfd5" stroke="#798977" stroke-width="1.5"/>
+      <circle cx="145" cy="111" r="24" fill="#67766c" stroke="#4d5e51" stroke-width="1.5"/>
+      <g fill="#c3cdbf">
+        <circle cx="145" cy="97" r="2.4"/><circle cx="135" cy="103" r="2.4"/><circle cx="155" cy="103" r="2.4"/><circle cx="131" cy="113" r="2.4"/><circle cx="145" cy="111" r="2.4"/><circle cx="159" cy="113" r="2.4"/><circle cx="135" cy="122" r="2.4"/><circle cx="155" cy="122" r="2.4"/><circle cx="145" cy="127" r="2.4"/>
+      </g>
+      <g fill="none" stroke="#d88a55" stroke-width="3" stroke-linecap="round">
+        <path id="wave1" d="M209 99 Q222 111 209 123" opacity="0"/>
+        <path id="wave2" d="M222 89 Q245 111 222 133" opacity="0"/>
+        <path id="wave3" d="M236 78 Q273 111 236 144" opacity="0"/>
+      </g>
+    </svg>
+    <div class="readout"><span>Senyal sonor (amplitud relativa)</span><strong id="reading">0 %</strong></div>
+    <svg class="chart" viewBox="0 0 340 95" role="img" aria-label="Gràfic de l’envolupant dels quatre polsos sonors al llarg del cicle">
+      <g stroke="#d4dcd2" stroke-width=".8"><path d="M35 9H331 M35 43H331 M35 77H331"/><path d="M35 9V77 M109 9V77 M183 9V77 M257 9V77 M331 9V77"/></g>
+      <g fill="#586674" font-size="9" font-family="Arial"><text x="30" y="12" text-anchor="end">100%</text><text x="30" y="46" text-anchor="end">50%</text><text x="30" y="80" text-anchor="end">0%</text><text x="35" y="91">0 s</text><text x="331" y="91" text-anchor="end" id="xEnd"></text></g>
+      <path id="curve" fill="none" stroke="#c74a19" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path id="cursor" d="M35 9V77" stroke="#2f3a4a" stroke-width="1.1" stroke-dasharray="3 3"/>
+      <circle id="point" r="3.1" fill="#2f3a4a" stroke="#fff" stroke-width=".9"/>
+    </svg>
+  </div>
+  <form class="controls">
+    <fieldset><legend>Patró sonor</legend><div class="options">
+      <label><input type="radio" name="pattern" value="regular" checked><span class="option">Regular</span></label>
+      <label><input type="radio" name="pattern" value="double"><span class="option">Doble pols</span></label>
+      <label><input type="radio" name="pattern" value="irregular"><span class="option">Irregular</span></label>
+    </div></fieldset>
+    <div><div class="slider-row"><label for="frequency">Freqüència</label><output id="frequencyVal" for="frequency"></output></div><input id="frequency" type="range" min="200" max="1200" step="50" value="450"><div class="ends"><span>200 Hz (greu)</span><span>1200 Hz (agut)</span></div></div>
+    <div><div class="slider-row"><label for="duration">Durada de cada pols</label><output id="durationVal" for="duration"></output></div><input id="duration" type="range" min="50" max="250" step="25" value="150"><div class="ends"><span>50 ms</span><span>250 ms</span></div></div>
+    <div><div class="slider-row"><label for="period">Interval base del ritme</label><output id="periodVal" for="period"></output></div><input id="period" type="range" min="600" max="1600" step="100" value="1000"><div class="ends"><span>600 ms (ràpid)</span><span>1600 ms (lent)</span></div></div>
+    <div class="actions"><button type="button" class="primary" id="play">Escolta</button><button type="button" id="resetButton">Restableix</button></div>
+    <p class="audio-status" id="audioStatus" aria-live="polite">Ajusta el volum del dispositiu. Modifica un paràmetre per començar.</p>
+  </form>
+</div>
+<p class="note"><b>Investiguem.</b> Els tres patrons tenen quatre polsos per cicle. Mantén la freqüència i la durada constants i compara els ritmes. Després modifica una sola variable.</p>
+</main>
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const fmt=n=>n.toLocaleString('ca-ES',{maximumFractionDigits:2});
+const patterns={regular:[0,1,2,3],double:[0,.5,2,2.5],irregular:[0,.7,1.9,3.2]};
+const num=id=>Number($(id).value);
+const pattern=()=>document.querySelector('input[name=pattern]:checked').value;
+const interval=()=>num('period')/1000;
+const duration=()=>num('duration')/1000;
+const cycle=()=>4*interval();
+const pulseTimes=()=>patterns[pattern()].map(v=>v*interval());
+const gainLevel=.075, edge=.008;
+let ctx=null,playing=false,starting=false,epoch=0,nextCycle=0,scheduler=null,ticket=0;
+const voices=new Set();
+function xPos(t){return 35+296*t/cycle()}
+function yPos(v){return 77-68*v}
+function envelope(t){
+  for(const start of pulseTimes()){
+    const age=t-start,d=duration();
+    if(age>=0 && age<d) return Math.max(0,Math.min(1,age/edge,(d-age)/edge));
+  }return 0;
+}
+function updateLabels(){
+  $('frequencyVal').textContent=num('frequency')+' Hz';
+  $('durationVal').textContent=num('duration')+' ms';
+  $('periodVal').textContent=num('period')+' ms';
+  $('xEnd').textContent=fmt(cycle())+' s';
+}
+function updateGraph(){
+  let points=[[0,0]];
+  for(const t of pulseTimes())points.push([t,0],[t+edge,1],[t+duration()-edge,1],[t+duration(),0]);
+  points.push([cycle(),0]);
+  $('curve').setAttribute('d',points.map(([t,v],i)=>(i?'L':'M')+xPos(t).toFixed(2)+' '+yPos(v).toFixed(2)).join(' '));
+}
+function render(t){
+  const value=playing?envelope(t):0,x=xPos(t),y=yPos(value);
+  $('reading').textContent=Math.round(value*100)+' %';
+  $('wave1').setAttribute('opacity',String(value*.95));
+  $('wave2').setAttribute('opacity',String(value*.7));
+  $('wave3').setAttribute('opacity',String(value*.45));
+  $('cursor').setAttribute('d','M'+x+' 9V77');
+  $('point').setAttribute('cx',x);$('point').setAttribute('cy',y);
+}
+function setStatus(message,error=false){
+  $('audioStatus').textContent=message;
+  $('audioStatus').className='audio-status'+(error?' error':'');
+}
+function createPulse(time,d,f){
+  const oscillator=ctx.createOscillator(),gain=ctx.createGain();
+  oscillator.type='sine'; oscillator.frequency.setValueAtTime(f,time);
+  gain.gain.setValueAtTime(0,time);
+  gain.gain.linearRampToValueAtTime(gainLevel,time+edge);
+  gain.gain.setValueAtTime(gainLevel,time+d-edge);
+  gain.gain.linearRampToValueAtTime(0,time+d);
+  oscillator.connect(gain);gain.connect(ctx.destination);
+  const voice={oscillator,gain};voices.add(voice);
+  oscillator.onended=()=>{voices.delete(voice);oscillator.disconnect();gain.disconnect()};
+  oscillator.start(time);oscillator.stop(time+d+.01);
+}
+function stopVoices(){
+  for(const voice of [...voices]){
+    try{voice.gain.gain.cancelScheduledValues(ctx.currentTime);voice.gain.gain.setValueAtTime(0,ctx.currentTime);voice.oscillator.stop(ctx.currentTime+.005)}catch(_){}
+    try{voice.gain.disconnect();voice.oscillator.disconnect()}catch(_){}
+    voices.delete(voice);
+  }
+}
+function schedule(){
+  if(!playing||!ctx)return;
+  const now=ctx.currentTime;
+  // Skip cycles missed while a browser tab was suspended.
+  if(nextCycle<now-.2)nextCycle=epoch+Math.ceil((now-epoch)/cycle())*cycle();
+  while(nextCycle<now+.22){
+    for(const offset of pulseTimes()){
+      const time=nextCycle+offset;
+      if(time>=now)createPulse(time,duration(),num('frequency'));
+    }
+    nextCycle+=cycle();
+  }
+}
+function restart(){
+  if(scheduler!==null){clearInterval(scheduler);scheduler=null;}
+  stopVoices();
+  epoch=ctx.currentTime+.05;nextCycle=epoch;
+  render(0);schedule();scheduler=setInterval(schedule,35);
+}
+function pause(message='En pausa.'){
+  ticket++;starting=false;playing=false;
+  if(scheduler!==null){clearInterval(scheduler);scheduler=null;}
+  if(ctx)stopVoices();
+  $('play').disabled=false;$('play').textContent='Escolta';
+  setStatus(message);render(0);
+}
+async function start(retry=false){
+  if(playing||(starting&&!retry))return;
+  const current=++ticket;
+  starting=true;$('play').disabled=false;
+  let timeout=null;
+  try{
+    const Audio=window.AudioContext||window.webkitAudioContext;
+    if(!Audio)throw Error('Web Audio no disponible');
+    if(!ctx||ctx.state==='closed')ctx=new Audio();
+    // No quedem pendents indefinidament si el navegador exigeix una altra interacció.
+    await Promise.race([ctx.resume(),new Promise((_,reject)=>{timeout=setTimeout(()=>reject(Error('Àudio bloquejat')),1500)})]);
+    if(ticket!==current)return;
+    if(ctx.state!=='running')throw Error('Àudio no disponible');
+    starting=false;playing=true;
+    $('play').disabled=false;$('play').textContent='Pausa';
+    setStatus('En reproducció.');restart();
+  }catch(_){
+    if(ticket!==current)return;
+    pause('No s’ha pogut activar el so.');setStatus('Si el navegador bloqueja el so, prem Escolta per activar-lo.',true);
+  }finally{if(timeout!==null)clearTimeout(timeout);}
+}
+function refresh(){
+  updateLabels();updateGraph();
+  if(playing)restart();else render(0);
+}
+function frame(){
+  if(playing&&ctx)render(Math.max(0,ctx.currentTime-epoch)%cycle());
+  requestAnimationFrame(frame);
+}
+$('play').addEventListener('click',()=>{if(playing)pause();else start(true)});
+$('resetButton').addEventListener('click',()=>{pause('Ajusta el volum del dispositiu. Modifica un paràmetre per començar.');document.querySelector('form').reset();refresh()});
+document.querySelector('form').addEventListener('input',()=>{
+  refresh();
+  // Iniciem el so a partir de la interacció amb qualsevol control.
+  if(!playing&&!starting)start();
+});
+document.querySelector('form').addEventListener('submit',e=>e.preventDefault());
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&(playing||starting))pause('En pausa. Prem Escolta per continuar.')});
+window.addEventListener('pagehide',()=>pause());
+refresh();requestAnimationFrame(frame);
+})();
+</script>
+</body></html>
