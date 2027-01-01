@@ -1,0 +1,313 @@
+<!doctype html><html lang="ca"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Modelització del comportament</title><style>
+:root{--ink:#2f3a4a;--muted:#586674;--orange:#ff4f04;--line:#dce1e4;--panel:#f4f6f3;--accent:#b4c5b0}
+*{box-sizing:border-box}
+body{margin:0;padding:14px;background:#fff;color:var(--ink);font:15px/1.45 Arial,Helvetica,sans-serif}
+main{max-width:920px;margin:auto;border:1px solid var(--line);border-radius:12px;padding:20px}
+h1{font-size:23px;margin:0 0 5px;font-weight:700;letter-spacing:-.3px}
+.intro{margin:0 0 16px;color:var(--muted);font-size:14px}
+.layout{display:grid;grid-template-columns: minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:start}
+.visual{min-width:0;background:var(--panel);border-radius:9px;overflow:hidden;padding:7px 12px 10px}
+.creature{width:100%;height:auto;max-height:210px;display:block;margin:auto}
+.readout{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--muted);margin:0 3px 4px}
+.readout strong{font-size:14px;color:var(--ink);font-variant-numeric:tabular-nums}
+.chart{width:100%;display:block;height:auto;max-height:104px}
+.controls{min-width:0;display:grid;gap:13px}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+legend,.field-label{font-size:13px;font-weight:700;margin-bottom:6px;display:block}
+.options{display:flex;gap:6px;flex-wrap:wrap}
+button,.option{font:inherit;font-size:13px;color:var(--ink);background:#fff;border:1px solid #cdd4d8;border-radius:6px;padding:8px 11px;cursor:pointer;min-height:36px}
+.options label{position:relative;cursor:pointer}
+.options input{position:absolute;opacity:0;width:1px;height:1px}
+.option{display:block;white-space:nowrap;line-height:18px}
+.options input:checked+.option{background:#fff1e9;border-color:#da4c15;color:#a63706;font-weight:700}
+.options input:focus-visible+.option,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #2f3a4a;outline-offset:3px}
+.slider-row{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;font-weight:700}
+output{font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;color:#a63706}
+input[type=range]{width:100%;margin:7px 0 0;accent-color:var(--orange);cursor:pointer}
+.ends{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-top:1px}
+select{font:inherit;font-size:13px;padding:6px 9px;border:1px solid #ccd3d8;border-radius:6px;background:#fff;color:var(--ink);min-height:34px}
+.color-row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:1px}
+.primary{background:var(--ink);color:#fff;border-color:var(--ink);min-width:105px;font-weight:700}
+.note{font-size:13px;margin:15px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+.note b{color:#a63706}
+/* Format panoràmic: els controls es mantenen al costat del visualitzador
+   també en els requadres d’amplada mitjana de Google Sites. */
+body{padding:6px}
+main{max-width:980px;padding:12px}
+h1{font-size:21px;margin-bottom:3px}
+.intro{font-size:13px;margin:0 0 10px}
+.layout{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:14px;align-items:stretch}
+.visual{padding:5px 8px 7px;display:flex;flex-direction:column;justify-content:center}
+.creature{max-height:160px}
+.chart{max-height:86px}
+.readout{margin:0 3px 2px;font-size:12px}
+.controls{gap:8px;align-content:center}
+legend,.field-label{margin-bottom:4px}
+.options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.option{text-align:center;padding:5px 3px;min-height:30px;font-size:12px;line-height:18px}
+.slider-row{font-size:12px;gap:6px}
+output{font-size:13px}
+input[type=range]{margin:4px 0 0;display:block}
+.ends{font-size:10px;margin-top:1px}
+.actions{gap:6px;margin-top:1px}
+button{min-height:30px;padding:5px 9px;font-size:12px}
+.primary{min-width:84px}
+.note{font-size:12px;line-height:1.35;margin:10px 0 0;padding-top:8px}
+@media(min-width:380px) and (max-width:570px){
+  body{padding:3px}
+  main{padding:8px}
+  h1{font-size:18px}
+  .intro{font-size:12px;margin-bottom:8px}
+  .layout{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:8px}
+  .visual{padding:4px 3px}
+  .creature{max-height:143px}
+  .readout{font-size:10px;gap:3px}
+  .readout strong{font-size:12px}
+  .chart{max-height:75px}
+  .controls{gap:7px}
+  .slider-row{font-size:11px;gap:3px}
+  .option{font-size:11px;padding:4px 1px}
+  .actions{gap:4px}
+  button{font-size:11px;padding:5px 7px}
+  .primary{min-width:67px}
+}
+@media(max-width:379px){
+  body{padding:3px}
+  main{padding:8px}
+  h1{font-size:18px}
+  .layout{grid-template-columns:1fr;gap:10px}
+  .creature{max-height:139px}
+  .controls{gap:9px}
+}
+
+/* Plantilla comuna · alçada i distribució del Laboratori d'expressivitat robòtica.
+   La mida és mínima, no una alçada rígida: el contingut pot créixer si cal. */
+main{
+  display:grid;
+  min-height:410px;
+  grid-template-rows:minmax(28px,auto) minmax(27px,auto) minmax(264px,1fr) minmax(47px,auto);
+}
+h1{line-height:1.2}
+.intro{line-height:1.3}
+.layout{min-width:0;min-height:0;align-items:stretch}
+.visual{min-height:0}
+.controls{gap:6px}
+legend,.field-label,.slider-row{line-height:1.25}
+.ends{line-height:1.2}
+.options .option{white-space:normal;line-height:15px;display:grid;place-items:center;min-height:30px}
+.note{line-height:1.35}
+@media(min-width:571px) and (max-width:699px){
+  main{min-height:430px;grid-template-rows:minmax(28px,auto) minmax(43px,auto) minmax(264px,1fr) minmax(51px,auto)}
+}
+@media(min-width:380px) and (max-width:570px){
+  main{min-height:460px;grid-template-rows:minmax(27px,auto) minmax(38px,auto) minmax(305px,1fr) minmax(60px,auto)}
+  .controls{gap:6px}
+  .options .option{min-height:32px;line-height:14px}
+}
+@media(max-width:379px){
+  main{min-height:0;grid-template-rows:auto auto auto auto}
+  .layout{min-height:0}
+  .controls{gap:9px}
+}
+
+.model .creature{max-height:184px}
+
+.model .readout{justify-content:center;text-align:center;margin:2px 0 5px}
+.model .states{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:0 2px}
+.model .state-card{min-width:0;background:#ffffffa8;border:1px solid #d6ddd4;border-radius:6px;padding:5px 2px;text-align:center;color:#66736d;font-size:10px;line-height:1.3}
+.model .state-card strong{display:block;color:var(--ink);font-size:11px;overflow-wrap:anywhere}
+.model .state-card[aria-current=true]{border-color:#cf703d;background:#fff2e7;color:#9e3b13}
+.model .state-card[aria-current=true] strong{color:#9e3b13}
+.model .interactions{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.model .interactions button{min-width:0;white-space:normal;line-height:1.25}
+.model .interactions button:last-child{border-color:#c5b7a5}
+.model .field-label{font-size:12px}
+.model .counters{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.model .counter{min-width:0;border:1px solid var(--line);border-radius:6px;padding:5px 7px;font-size:11px;color:var(--muted)}
+.model .counter strong{font-size:12px;color:var(--ink);font-variant-numeric:tabular-nums;display:block;margin:1px 0 4px;line-height:1.2}
+.model .meter{height:5px;overflow:hidden;background:#e6e9e4;border-radius:4px}
+.model .meter>span{display:block;height:100%;width:0;background:#c5794b;border-radius:4px}
+.model .status{font-size:11px;line-height:1.3;margin:0;color:var(--muted);min-height:27px}
+.model .actions{align-items:center;margin:0}
+.model .actions small{color:var(--muted);font-size:10px;flex:1}
+@media(min-width:380px) and (max-width:570px){
+  .model .creature{max-height:160px}
+  .model .states{gap:2px;margin:0}
+  .model .state-card{font-size:9px;padding:4px 1px}
+  .model .state-card strong{font-size:9px}
+  .model .counters{gap:4px}
+  .model .counter{padding:4px;font-size:10px}
+  .model .counter strong{font-size:11px}
+  .model .field-label{font-size:11px}
+  .model .interactions{gap:4px}
+  .model .actions small{min-width:60px}
+}
+</style></head><body>
+<main class="model">
+<h1>Modelització del comportament</h1>
+<p class="intro"><strong>Comencem.</strong> Prem «Contacte suau» repetidament i observa els tres estats de la closca. Prova un «Moviment brusc» i, després, deixa passar uns segons sense interaccionar.</p>
+<div class="layout">
+  <div class="visual">
+    <svg class="creature" viewBox="0 0 340 224" role="img" aria-label="Criatura amb closca articulada, servomotor i micro:bit a l'interior" id="creature">
+      <defs>
+        <linearGradient id="wood" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#d5bb99"/><stop offset="1" stop-color="#bea07c"/></linearGradient>
+        <linearGradient id="shellFill" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#c1d0bc"/><stop offset="1" stop-color="#a7bba4"/></linearGradient>
+      </defs>
+      <ellipse cx="187" cy="199" rx="91" ry="7" fill="#d9e0d7"/>
+      <path d="M105 155Q105 181 126 191Q187 207 248 191Q269 181 269 155Z" fill="url(#wood)" stroke="#987d60" stroke-width="1.6"/>
+      <ellipse cx="187" cy="157" rx="82" ry="15" fill="#aa8966" stroke="#987d60" stroke-width="1.2"/>
+      <g transform="translate(207 151)">
+        <rect x="-18" y="-25" width="36" height="28" rx="3" fill="#303c40" stroke="#17282a" stroke-width="1.1"/>
+        <g fill="#747476">
+          <circle cx="-8" cy="-19" r="1.3"/><circle cx="-4" cy="-19" r="1.3"/><circle cx="0" cy="-19" r="1.3"/><circle cx="4" cy="-19" r="1.3"/><circle cx="8" cy="-19" r="1.3"/>
+          <circle cx="-8" cy="-15" r="1.3"/><circle cx="-4" cy="-15" r="1.3"/><circle cx="0" cy="-15" r="1.3"/><circle cx="4" cy="-15" r="1.3"/><circle cx="8" cy="-15" r="1.3"/>
+          <circle cx="-8" cy="-11" r="1.3"/><circle cx="-4" cy="-11" r="1.3"/><circle cx="0" cy="-11" r="1.3"/><circle cx="4" cy="-11" r="1.3"/><circle cx="8" cy="-11" r="1.3"/>
+          <circle cx="-8" cy="-7" r="1.3"/><circle cx="-4" cy="-7" r="1.3"/><circle cx="0" cy="-7" r="1.3"/><circle cx="4" cy="-7" r="1.3"/><circle cx="8" cy="-7" r="1.3"/>
+          <circle cx="-8" cy="-3" r="1.3"/><circle cx="-4" cy="-3" r="1.3"/><circle cx="0" cy="-3" r="1.3"/><circle cx="4" cy="-3" r="1.3"/><circle cx="8" cy="-3" r="1.3"/>
+        </g>
+        <rect x="-16" y="-12" width="5" height="6" rx="1" fill="#b3a5a2"/><rect x="11" y="-12" width="5" height="6" rx="1" fill="#b3a5a2"/>
+        <path d="M-14 .5H14" stroke="#d3b968" stroke-width="4" stroke-dasharray="4 2"/>
+      </g>
+      <rect x="112" y="133" width="38" height="29" rx="4" fill="#386e96" stroke="#2b5676" stroke-width="1.2"/>
+      <circle cx="113" cy="155" r="7" fill="#e9e5d8" stroke="#8b8b7b" stroke-width="1.2"/>
+      <g id="shellGroup" transform="rotate(0 113 155)">
+        <path d="M113 155Q109 135 112 121Q120 64 187 64Q254 64 264 121Q267 139 264 155Q237 166 187 166Q142 166 113 155Z" fill="url(#shellFill)" stroke="#74866e" stroke-width="1.8"/>
+        <path d="M158 70Q155 48 141 44M215 70Q220 48 234 43" fill="none" stroke="#74866e" stroke-width="4.3" stroke-linecap="round"/>
+        <circle cx="141" cy="44" r="7.5" fill="#d68c63" stroke="#ad714f" stroke-width="1.2"/>
+        <circle cx="234" cy="43" r="7.5" fill="#d68c63" stroke="#ad714f" stroke-width="1.2"/>
+        <circle cx="187" cy="110" r="12" fill="#edb178" stroke="#b48b60" stroke-width="1.2"/>
+        <ellipse cx="184" cy="107" rx="3.5" ry="2.5" fill="#fff3db" opacity=".85"/>
+        <path d="M113 155L127 155" stroke="#c8c0ab" stroke-width="5.6" stroke-linecap="round"/>
+      </g>
+      <circle cx="113" cy="155" r="5.2" fill="#f2ede1" stroke="#8b8b7b" stroke-width="1.3"/>
+    </svg>
+    <div class="readout"><strong id="stateLabel" aria-live="polite">Reservada · 20°</strong></div>
+    <div class="states" aria-label="Estats possibles i consigna del servomotor">
+      <div class="state-card" id="state0" aria-current="true">Estat 0<strong>Reservada</strong>20°</div>
+      <div class="state-card" id="state1" aria-current="false">Estat 1<strong>Curiosa</strong>55°</div>
+      <div class="state-card" id="state2" aria-current="false">Estat 2<strong>Receptiva</strong>100°</div>
+    </div>
+  </div>
+  <form class="controls">
+    <fieldset><legend>Estimula la criatura</legend>
+      <div class="interactions">
+        <button type="button" class="primary" id="touch">Contacte suau</button>
+        <button type="button" id="shake">Moviment brusc</button>
+      </div>
+    </fieldset>
+    <div>
+      <div class="slider-row"><label for="touches">Contactes suaus per obrir més la closca</label><output id="touchesVal" for="touches">1</output></div>
+      <input id="touches" type="range" min="1" max="4" step="1" value="1">
+      <div class="ends"><span>1 contacte</span><span>4 contactes</span></div>
+    </div>
+    <div>
+      <div class="slider-row"><label for="timeout">Temps sense interacció per tancar més la closca</label><output id="timeoutVal" for="timeout">8 s</output></div>
+      <input id="timeout" type="range" min="3" max="15" step="1" value="8">
+      <div class="ends"><span>3 s</span><span>15 s</span></div>
+    </div>
+    <div class="counters">
+      <div class="counter">Contactes acumulats<strong id="countLabel">0 / 1</strong><div class="meter" aria-hidden="true"><span id="countBar"></span></div></div>
+      <div class="counter">Temps d’espera restant<strong id="timeLabel">En repòs</strong><div class="meter" aria-hidden="true"><span id="timeBar"></span></div></div>
+    </div>
+    <p class="status" id="status" aria-live="polite">Prem «Contacte suau» per començar a obrir la closca.</p>
+    <div class="actions"><button type="button" id="reset">Reinicia</button><small>Conserva els paràmetres.</small></div>
+  </form>
+</div>
+<p class="note"><b>Investiguem.</b> Modifica el nombre de contactes necessaris per avançar i repeteix les proves. Fes el mateix amb el temps sense interacció. Canviar una regla reinicia el model. Com canvia la personalitat que atribuïm a la criatura?</p>
+</main>
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const names=['Reservada','Curiosa','Receptiva'],angles=[20,55,100];
+let state=0,count=0,deadline=null,timer=null,hiddenAt=null;
+let shellRotation=0,shellFrame=null;
+const required=()=>Number($('touches').value),waitMs=()=>Number($('timeout').value)*1000;
+const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
+function announce(text){$('status').textContent=text}
+function labels(){$('touchesVal').textContent=required();$('timeoutVal').textContent=Number($('timeout').value)+' s'}
+function setState(next,instant=false){
+  state=clamp(next,0,2);
+  $('stateLabel').textContent=names[state]+' · '+angles[state]+'°';
+  for(let i=0;i<3;i++)$('state'+i).setAttribute('aria-current',String(i===state));
+  const shell=$('shellGroup'),target=-(angles[state]-20);
+  if(shellFrame!==null){cancelAnimationFrame(shellFrame);shellFrame=null;}
+  const place=rotation=>{
+    shellRotation=rotation;
+    shell.setAttribute('transform','rotate('+rotation+' 113 155)');
+  };
+  if(instant||document.hidden||typeof requestAnimationFrame!=='function'||
+      (typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches)){
+    place(target);return;
+  }
+  // Animem només l'atribut SVG al voltant de la frontissa real de la closca.
+  const from=shellRotation,start=performance.now();
+  function animate(now){
+    const t=clamp((now-start)/350,0,1);
+    place(from+(target-from)*(t*t*(3-2*t)));
+    shellFrame=t<1?requestAnimationFrame(animate):null;
+  }
+  shellFrame=requestAnimationFrame(animate);
+}
+function draw(now){
+  $('countLabel').textContent=state===2?'Estat màxim':count+' / '+required();
+  $('countBar').style.width=(state===2?100:clamp(count/required()*100,0,100))+'%';
+  const remaining=deadline===null?0:Math.max(0,deadline-now);
+  $('timeLabel').textContent=deadline===null?'En repòs':Math.ceil(remaining/1000)+' s';
+  $('timeBar').style.width=(deadline===null?0:clamp(remaining/waitMs()*100,0,100))+'%';
+}
+function expire(now){
+  if(deadline===null||now<deadline)return;
+  count=0;
+  const steps=1+Math.floor((now-deadline)/waitMs());
+  if(state>0){
+    setState(state-steps);
+    announce('Sense interacció: '+(state===0?'torna a l’estat reservat.':'retrocedeix a l’estat curiós.'));
+  }else announce('Sense interacció: els contactes acumulats es reinicien.');
+  deadline=state>0?deadline+steps*waitMs():null;
+}
+function stopTimer(){if(timer!==null){clearInterval(timer);timer=null}}
+function refresh(now=performance.now()){
+  expire(now);draw(now);
+  if(deadline===null||document.hidden){stopTimer()}
+  else if(timer===null){timer=setInterval(()=>refresh(),100)}
+}
+function touch(){
+  const now=performance.now();
+  expire(now);
+  if(state<2){
+    count++;
+    if(count>=required()){
+      count=0;setState(state+1);
+      announce('Contactes suficients: passa a l’estat '+(state===1?'curiós.':'receptiu.'));
+    }else announce('Contacte '+count+' de '+required()+': encara no canvia d’estat.');
+  }else announce('Ja és receptiva. El contacte manté aquest estat.');
+  deadline=now+waitMs();refresh(now);
+}
+function shake(){
+  const now=performance.now();
+  expire(now);count=0;
+  if(state>0){setState(state-1);announce('Moviment brusc: retrocedeix un estat.')}
+  else announce('Moviment brusc: es manté reservada i perd els contactes acumulats.');
+  deadline=state>0?now+waitMs():null;refresh(now);
+}
+function reset(message='Prem «Contacte suau» per començar a obrir la closca.'){
+  stopTimer();
+  const now=performance.now();count=0;deadline=null;hiddenAt=null;
+  setState(0,true);draw(now);labels();announce(message);
+}
+$('touch').addEventListener('click',touch);
+$('shake').addEventListener('click',shake);
+$('reset').addEventListener('click',()=>reset());
+document.querySelector('form').addEventListener('input',()=>{labels()});
+document.querySelector('form').addEventListener('change',()=>reset('Regles actualitzades. El model torna a l’estat inicial.'));
+document.querySelector('form').addEventListener('submit',e=>e.preventDefault());
+document.addEventListener('visibilitychange',()=>{
+  const now=performance.now();
+  if(document.hidden){hiddenAt=now;stopTimer()}
+  else {if(hiddenAt!==null&&deadline!==null)deadline+=now-hiddenAt;hiddenAt=null;refresh(now)}
+});
+reset();
+})();
+</script></body></html>
