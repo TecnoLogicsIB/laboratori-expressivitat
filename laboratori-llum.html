@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="ca">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>L’expressivitat de la llum</title><style>
+:root{--ink:#2f3a4a;--muted:#586674;--orange:#ff4f04;--line:#dce1e4;--panel:#f4f6f3;--accent:#b4c5b0}
+*{box-sizing:border-box}
+body{margin:0;padding:14px;background:#fff;color:var(--ink);font:15px/1.45 Arial,Helvetica,sans-serif}
+main{max-width:920px;margin:auto;border:1px solid var(--line);border-radius:12px;padding:20px}
+h1{font-size:23px;margin:0 0 5px;font-weight:700;letter-spacing:-.3px}
+.intro{margin:0 0 16px;color:var(--muted);font-size:14px}
+.layout{display:grid;grid-template-columns: minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:start}
+.visual{min-width:0;background:var(--panel);border-radius:9px;overflow:hidden;padding:7px 12px 10px}
+.creature{width:100%;height:auto;max-height:210px;display:block;margin:auto}
+.readout{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--muted);margin:0 3px 4px}
+.readout strong{font-size:14px;color:var(--ink);font-variant-numeric:tabular-nums}
+.chart{width:100%;display:block;height:auto;max-height:104px}
+.controls{min-width:0;display:grid;gap:13px}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+legend,.field-label{font-size:13px;font-weight:700;margin-bottom:6px;display:block}
+.options{display:flex;gap:6px;flex-wrap:wrap}
+button,.option{font:inherit;font-size:13px;color:var(--ink);background:#fff;border:1px solid #cdd4d8;border-radius:6px;padding:8px 11px;cursor:pointer;min-height:36px}
+.options label{position:relative;cursor:pointer}
+.options input{position:absolute;opacity:0;width:1px;height:1px}
+.option{display:block;white-space:nowrap;line-height:18px}
+.options input:checked+.option{background:#fff1e9;border-color:#da4c15;color:#a63706;font-weight:700}
+.options input:focus-visible+.option,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #2f3a4a;outline-offset:3px}
+.slider-row{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;font-weight:700}
+output{font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;color:#a63706}
+input[type=range]{width:100%;margin:7px 0 0;accent-color:var(--orange);cursor:pointer}
+.ends{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-top:1px}
+select{font:inherit;font-size:13px;padding:6px 9px;border:1px solid #ccd3d8;border-radius:6px;background:#fff;color:var(--ink);min-height:34px}
+.color-row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:1px}
+.primary{background:var(--ink);color:#fff;border-color:var(--ink);min-width:105px;font-weight:700}
+.note{font-size:13px;margin:15px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+.note b{color:#a63706}
+/* Format panoràmic: els controls es mantenen al costat del visualitzador
+   també en els requadres d’amplada mitjana de Google Sites. */
+body{padding:6px}
+main{max-width:980px;padding:12px}
+h1{font-size:21px;margin-bottom:3px}
+.intro{font-size:13px;margin:0 0 10px}
+.layout{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:14px;align-items:stretch}
+.visual{padding:5px 8px 7px;display:flex;flex-direction:column;justify-content:center}
+.creature{max-height:160px}
+.chart{max-height:86px}
+.readout{margin:0 3px 2px;font-size:12px}
+.controls{gap:8px;align-content:center}
+legend,.field-label{margin-bottom:4px}
+.options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.option{text-align:center;padding:5px 3px;min-height:30px;font-size:12px;line-height:18px}
+.slider-row{font-size:12px;gap:6px}
+output{font-size:13px}
+input[type=range]{margin:4px 0 0;display:block}
+.ends{font-size:10px;margin-top:1px}
+.actions{gap:6px;margin-top:1px}
+button{min-height:30px;padding:5px 9px;font-size:12px}
+.primary{min-width:84px}
+.note{font-size:12px;line-height:1.35;margin:10px 0 0;padding-top:8px}
+@media(min-width:380px) and (max-width:570px){
+  body{padding:3px}
+  main{padding:8px}
+  h1{font-size:18px}
+  .intro{font-size:12px;margin-bottom:8px}
+  .layout{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:8px}
+  .visual{padding:4px 3px}
+  .creature{max-height:143px}
+  .readout{font-size:10px;gap:3px}
+  .readout strong{font-size:12px}
+  .chart{max-height:75px}
+  .controls{gap:7px}
+  .slider-row{font-size:11px;gap:3px}
+  .option{font-size:11px;padding:4px 1px}
+  .actions{gap:4px}
+  button{font-size:11px;padding:5px 7px}
+  .primary{min-width:67px}
+}
+@media(max-width:379px){
+  body{padding:3px}
+  main{padding:8px}
+  h1{font-size:18px}
+  .layout{grid-template-columns:1fr;gap:10px}
+  .creature{max-height:139px}
+  .controls{gap:9px}
+}
+
+/* El selector de color comparteix l'alçada compacta dels altres controls. */
+.color-row .field-label{margin-bottom:0}
+.color-row select{min-height:30px;font-size:12px;padding:4px 7px;max-width:70%}
+
+/* Plantilla comuna · alçada i distribució del Laboratori d'expressivitat robòtica.
+   La mida és mínima, no una alçada rígida: el contingut pot créixer si cal. */
+main{
+  display:grid;
+  min-height:410px;
+  grid-template-rows:minmax(28px,auto) minmax(27px,auto) minmax(264px,1fr) minmax(47px,auto);
+}
+h1{line-height:1.2}
+.intro{line-height:1.3}
+.layout{min-width:0;min-height:0;align-items:stretch}
+.visual{min-height:0}
+.controls{gap:6px}
+legend,.field-label,.slider-row{line-height:1.25}
+.ends{line-height:1.2}
+.options .option{white-space:normal;line-height:15px;display:grid;place-items:center;min-height:30px}
+.note{line-height:1.35}
+@media(min-width:571px) and (max-width:699px){
+  main{min-height:430px;grid-template-rows:minmax(28px,auto) minmax(43px,auto) minmax(264px,1fr) minmax(51px,auto)}
+}
+@media(min-width:380px) and (max-width:570px){
+  main{min-height:460px;grid-template-rows:minmax(27px,auto) minmax(38px,auto) minmax(305px,1fr) minmax(60px,auto)}
+  .controls{gap:6px}
+  .options .option{min-height:32px;line-height:14px}
+}
+@media(max-width:379px){
+  main{min-height:0;grid-template-rows:auto auto auto auto}
+  .layout{min-height:0}
+  .controls{gap:9px}
+}
+</style></head>
+<body><main><h1>L’expressivitat de la llum</h1><p class="intro">Experimenta amb el ritme, la intensitat i el color de la llum d’una mateixa criatura.</p>
+<div class="layout"><div class="visual">
+<svg class="creature" viewBox="0 0 340 194" role="img" aria-label="Criatura abstracta amb un nucli lluminós a la closca">
+  <ellipse cx="170" cy="177" rx="66" ry="6" fill="#d9e0d7"/>
+  <path d="M109 138 Q104 166 138 172 Q170 178 202 172 Q236 166 231 138Z" fill="#c6a987" stroke="#987d60" stroke-width="1.5"/>
+  <path d="M109 138 Q107 96 129 75 Q150 53 170 53 Q191 53 211 75 Q233 96 231 138 Q208 150 170 150 Q132 150 109 138Z" fill="#b4c5b0" stroke="#74866e" stroke-width="1.7"/>
+  <circle cx="170" cy="101" r="49" fill="#bdc7b9" opacity=".35"/>
+  <circle cx="170" cy="101" r="43" fill="#e0e1d7" stroke="#7e8d77" stroke-width="1.4"/>
+  <circle id="halo" cx="170" cy="101" r="49" fill="#edb451" opacity="0"/>
+  <circle id="lamp" cx="170" cy="101" r="40" fill="#edb451" opacity="0"/>
+  <ellipse cx="159" cy="88" rx="12" ry="5" fill="#fff" opacity=".24" transform="rotate(-25 159 88)"/>
+  <circle cx="170" cy="101" r="43" stroke="#a2aa94" stroke-width="1.3" fill="none"/>
+</svg>
+<div class="readout"><span>Intensitat simulada</span><strong id="reading"></strong></div><svg class="chart" viewBox="0 0 340 95" role="img" aria-label="Gràfic del patró seleccionat durant un cicle">
+<g stroke="#d4dcd2" stroke-width=".8"><path d="M35 9H331 M35 43H331 M35 77H331"/><path d="M35 9V77 M109 9V77 M183 9V77 M257 9V77 M331 9V77"/></g>
+<g fill="#586674" font-size="9" font-family="Arial"><text x="30" y="12" text-anchor="end" id="yTop"></text><text x="30" y="46" text-anchor="end" id="yMid"></text><text x="30" y="80" text-anchor="end" id="yBottom"></text><text x="35" y="91">0 s</text><text x="331" y="91" text-anchor="end" id="xEnd"></text></g>
+<path id="curve" fill="none" stroke="#c74a19" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="cursor" d="M35 9V77" stroke="#2f3a4a" stroke-width="1.1" stroke-dasharray="3 3"/>
+<circle id="point" r="3.1" fill="#2f3a4a" stroke="#fff" stroke-width=".9"/>
+</svg></div>
+<form class="controls"><fieldset><legend>Patró</legend><div class="options"><label><input type="radio" name="pattern" value="pulse" checked><span class="option">Pulsació</span></label><label><input type="radio" name="pattern" value="blink" ><span class="option">Parpelleig</span></label><label><input type="radio" name="pattern" value="double" ><span class="option">Doble pols</span></label></div></fieldset><div><div class="slider-row"><label for="brightness">Intensitat màxima</label><output id="brightnessVal" for="brightness"></output></div><input id="brightness" type="range" min="10" max="100" step="5" value="80"><div class="ends"><span>10 %</span><span>100 %</span></div></div><div><div class="slider-row"><label for="period">Durada del cicle</label><output id="periodVal" for="period"></output></div><input id="period" type="range" min="2" max="8" step="0.5" value="4"><div class="ends"><span>2 s</span><span>8 s</span></div></div><div class="color-row"><label class="field-label" for="color">Color</label><select id="color"><option value="amber">Ambre</option><option value="warm">Blanc càlid</option><option value="rose">Rosa</option><option value="blue">Blau</option><option value="green">Verd</option></select></div><div class="actions"><button type="button" class="primary" id="play">Reprodueix</button><button type="button" id="resetButton">Restableix</button></div></form></div>
+<p class="note"><b>Investiguem.</b> Mantén el color i la intensitat constants i compara els patrons. Després modifica una sola variable. Quines sensacions et transmeten?</p></main>
+<script>(()=>{'use strict';
+const yMin=0,yMax=100,unit='%';
+const colors={amber:'#F5B349',warm:'#F2C991',rose:'#D97888',blue:'#6FA5D7',green:'#85BA81'};
+function cycle(){return num('period')}
+function value(t){
+ const u=t/cycle(),max=num('brightness');
+ if(pat()==='pulse')return max*(1-Math.cos(2*Math.PI*u))/2;
+ if(pat()==='blink')return u<.5?max:0;
+ return (u<.16||(u>=.30&&u<.46))?max:0;
+}
+function show(v){
+ const c=colors[$('color').value];$('lamp').setAttribute('fill',c);$('halo').setAttribute('fill',c);
+ $('lamp').setAttribute('opacity',(v/100).toFixed(3));$('halo').setAttribute('opacity',(v/100*.24).toFixed(3));
+ $('reading').textContent=Math.round(v)+' %';
+}
+function labels(){$('brightnessVal').textContent=num('brightness')+' %';$('periodVal').textContent=fmt(num('period'))+' s';}
+
+const $=id=>document.getElementById(id);
+const fmt=n=>n.toLocaleString('ca-ES',{maximumFractionDigits:1});
+let phase=0,previous=null,playing=false,started=false;
+const pat=()=>document.querySelector('input[name=pattern]:checked').value;
+const num=id=>Number($(id).value);
+function piece(x,p){for(let i=1;i<p.length;i++){if(x<=p[i][0]){let [a,b]=p[i-1],[c,d]=p[i];return b+(d-b)*(x-a)/(c-a)}}return p[p.length-1][1]}
+function xPos(t){return 35+296*t/cycle()}
+function yPos(v){return 77-68*(v-yMin)/(yMax-yMin)}
+function updateGraph(){
+  let path='';const duration=cycle();
+  for(let i=0;i<=400;i++){const t=duration*i/400;path+=(i?'L':'M')+xPos(t).toFixed(2)+' '+yPos(value(t)).toFixed(2)+' ';}
+  $('curve').setAttribute('d',path);
+  $('xEnd').textContent=fmt(duration)+' s';
+}
+function render(){
+  const v=started?value(phase):0;
+  show(v);let x=xPos(phase),y=yPos(v);
+  $('cursor').setAttribute('opacity',started?'1':'0');$('point').setAttribute('opacity',started?'1':'0');
+  $('cursor').setAttribute('d','M'+x+' 9V77');$('point').setAttribute('cx',x);$('point').setAttribute('cy',y);
+}
+function refresh(){phase=0;previous=null;started=playing;labels();updateGraph();render();}
+function frame(now){if(previous!==null&&playing)phase=(phase+Math.min((now-previous)/1000,.1))%cycle();previous=now;render();requestAnimationFrame(frame)}
+function showPlay(){$('play').textContent=playing?'Pausa':'Reprodueix';$('play').setAttribute('aria-label',playing?'Posa el simulador en pausa':'Reprodueix el simulador')}
+$('play').addEventListener('click',()=>{playing=!playing;if(playing)started=true;previous=null;showPlay();render()});
+$('resetButton').addEventListener('click',()=>{
+  playing=false;started=false;
+  document.querySelector('form').reset();
+  refresh();showPlay();
+});
+document.querySelector('form').addEventListener('input',()=>{
+  // El primer canvi activa la llum; els següents l'ajusten sense reiniciar el cicle.
+  if(!playing)previous=null;
+  playing=true;started=true;
+  phase%=cycle();
+  labels();updateGraph();showPlay();render();
+});
+document.querySelector('form').addEventListener('submit',e=>e.preventDefault());
+$('yTop').textContent=yMax+unit;$('yMid').textContent=((yMax+yMin)/2)+unit;$('yBottom').textContent=yMin+unit;
+refresh();showPlay();requestAnimationFrame(frame);
+})();</script></body></html>
